@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the archived software release and the associated article when available."
+title: "Core code for global PFAS source-water screening under selective monitoring"
+authors:
+  - name: "PFAS Global Source-Water Screening Study Contributors"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/hello-qiang/pfas-source-water-screening"
+abstract: "Core processing, feature-construction, modelling, screening and validation code for a global PFAS source-water screening analysis."

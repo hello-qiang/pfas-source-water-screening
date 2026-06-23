@@ -1,0 +1,16 @@
+name: pfas-source-water-screening
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=1.26
+  - pandas>=2.2
+  - scipy>=1.12
+  - scikit-learn>=1.4
+  - joblib>=1.3
+  - rasterio>=1.3
+  - geopandas>=0.14
+  - shapely>=2.0
+  - pyproj>=3.6
+  - requests>=2.31
+  - openpyxl>=3.1

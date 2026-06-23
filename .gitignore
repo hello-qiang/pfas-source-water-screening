@@ -1,0 +1,27 @@
+# Python and local execution artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and local configuration
+.venv/
+venv/
+env/
+.env
+*.local
+
+# Large rerun workspaces and generated outputs
+data/
+features/
+models/
+reports/
+results/
+outputs/
+tmp/
+scratch/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

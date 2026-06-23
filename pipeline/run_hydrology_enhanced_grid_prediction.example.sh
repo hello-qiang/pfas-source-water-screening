@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+BASE="${BASE:-$(pwd)}"
+export PFAS_SOURCE_GRID_INPUT="${BASE}/features/hydrology/global_grid_1deg_source_pressure_hydrology.csv.gz"
+export PFAS_SOURCE_GRID_MODELS="${BASE}/models/source_pressure_hydrology"
+export PFAS_SOURCE_GRID_MODEL_FILENAME_TEMPLATE="{target}_source_pressure_hydrology_hgb.joblib"
+export PFAS_SOURCE_GRID_SCENARIO_PREDICTIONS="global_grid_1deg_source_pressure_hydrology_scenario_screening_probabilities.csv.gz"
+export PFAS_SOURCE_GRID_MAX_SCREENING_PROBABILITY="global_grid_1deg_source_pressure_hydrology_max_screening_probability.csv.gz"
+export PFAS_SOURCE_GRID_TOP_CANDIDATES="top_global_grid_1deg_source_pressure_hydrology_4ngL_candidates.csv"
+export PFAS_SOURCE_GRID_MAP_TEMPLATE="global_grid_1deg_source_pressure_hydrology_max_screening_probability_{target}.tif"
+export PFAS_SOURCE_GRID_REPORT="global_grid_source_pressure_hydrology_screening_summary.json"
+export PFAS_SOURCE_GRID_DONE="stage17_global_grid_source_pressure_hydrology_screening.done"
+python3 pipeline/stage12_global_grid_source_pressure_prediction.py
