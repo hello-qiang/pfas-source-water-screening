@@ -1,23 +1,112 @@
-# Core reproducibility code
+# PFAS Source-Water Screening
 
-This folder contains the core research code for reproducing the processing, modelling, screening, validation and sensitivity-analysis workflow.
+[![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20806202.svg)](https://doi.org/10.5281/zenodo.20806202)
 
-The hydrology-enhanced training and grid-screening steps reuse the parameterized source-pressure model and grid-prediction scripts. Example wrappers show the environment variables used for that branch in a portable working layout.
+This repository contains the core reproducibility code for a global PFAS source-water screening analysis under selective monitoring. The workflow harmonizes PFAS occurrence records, builds source-pressure and hydrologic feature matrices, trains screening models, generates global one-degree screening-probability surfaces and evaluates transferability through validation and sensitivity analyses.
 
-## Reuse notes
+The paired public data package is archived in Zenodo: https://doi.org/10.5281/zenodo.20806202.
 
-The code expects a working directory with `features/`, `models/`, `reports/` and `data/` subfolders. The deposited data folders provide cleaned inputs and reference outputs; reruns can either copy or symlink selected files into the working layout, or set the environment variables shown in the example wrappers.
+## Repository Contents
 
-Install dependencies with:
+| Path | Purpose |
+| --- | --- |
+| `pipeline/` | Main processing, feature-construction, model-training and global screening scripts. |
+| `analysis/` | Validation, transferability, endpoint-sensitivity and active-learning support analyses. |
+| `config.example.env` | Example environment variables for portable reruns. |
+| `environment.yml` | Conda environment specification. |
+| `requirements.txt` | Python package requirements for pip-based installation. |
+| `RUNBOOK.md` | Step-by-step notes for staging public data and rerunning key workflow branches. |
+| `file_manifest.csv` | File inventory with SHA-256 checksums for the code release. |
+
+## Installation
+
+Python 3.10 or newer is recommended. A conda environment can be created with:
+
+```bash
+conda env create -f environment.yml
+conda activate pfas-source-water-screening
+```
+
+Alternatively, install the required Python packages with pip:
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-The public code uses screening terminology consistent with the released data tables. Outputs named `screening_probability` are modelled screening scores for prioritization, not regulatory compliance decisions.
+## Public Data
 
-See `RUNBOOK.md` and `config.example.env` for the expected public-release layout and rerun examples.
+The Zenodo record contains the cleaned source-data products and core analysis data needed to stage reruns:
 
-## Data availability
+- `PFAS_Global_Risk_Atlas_cleaned_source_data_v1`: harmonized occurrence, chemistry, source-inventory, hydrology and provenance tables.
+- `PFAS_Global_Risk_Atlas_core_analysis_data_v1`: model-ready feature matrices, screening-probability outputs, model artifacts, candidate tables and validation diagnostics.
 
-The paired public data package is archived in Zenodo at https://doi.org/10.5281/zenodo.20806202.
+For hydrology-enhanced reruns, the core data package provides the main feature matrix, feature-column dictionary, global grid feature table and trained model artifacts referenced in `RUNBOOK.md`.
+
+## Expected Working Layout
+
+Most scripts use the `BASE` environment variable. A rerun workspace should be organized as:
+
+```text
+$BASE/
+  data/
+  features/
+    training/
+    source_pressure/
+    hydrology/
+    global_grid/
+    maps/
+    predictions/
+  models/
+    source_pressure/
+    source_pressure_hydrology/
+  reports/
+  results/
+```
+
+The example configuration file can be copied and adapted:
+
+```bash
+cp config.example.env .env
+```
+
+The hydrology-enhanced workflow can then be launched with:
+
+```bash
+BASE=/path/to/workspace bash pipeline/run_hydrology_enhanced_training.example.sh
+BASE=/path/to/workspace bash pipeline/run_hydrology_enhanced_grid_prediction.example.sh
+```
+
+## Quick Validation
+
+Run a syntax check after cloning or modifying the repository:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+for path in Path(".").rglob("*.py"):
+    compile(path.read_text(encoding="utf-8"), str(path), "exec")
+print("syntax ok")
+PY
+```
+
+## Output Interpretation
+
+Public tables use screening terminology. Columns and categorical values that refer to model outputs are expressed as `screening_probability`, `screening_probability_quantile`, `high_probability_high_uncertainty` and related terms. These values describe modelled screening evidence for prioritization and hypothesis generation. They are not direct measurements or regulatory compliance determinations.
+
+## Citation
+
+If using this code, cite the GitHub repository and the paired Zenodo data record:
+
+```text
+PFAS Global Source-Water Screening Study Contributors. Core code for global PFAS source-water screening under selective monitoring. GitHub. https://github.com/hello-qiang/pfas-source-water-screening
+```
+
+```text
+PFAS Global Source-Water Screening Study Contributors. Selective monitoring constrains global screening of PFAS source-water vulnerability: public data deposit. Zenodo. https://doi.org/10.5281/zenodo.20806202
+```
+
+The final article citation should be used once available.
+
+## License
+
+This code is released under the MIT License. See `LICENSE` for details.

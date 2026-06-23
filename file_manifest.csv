@@ -2,7 +2,7 @@ relative_path,category,bytes,sha256,notes
 .gitignore,core code,333,fad1095b94928f80ede914e806dadab0673f1b1a95fdcd1bada6aaecf99efc5a,"Core processing, modelling, validation or sensitivity-analysis source code."
 CITATION.cff,documentation,550,76ad4436e69faf95dc9148ddbad0cfe1010588ddb4a5c7c2cecaa1f7468589a4,"Public release documentation, license, citation or reuse metadata."
 LICENSE,documentation,1109,4aed9db1b5a8b6e30ae5cb3e60da5581f468d8508c284bf94cb8b24a7d6e7c94,"Public release documentation, license, citation or reuse metadata."
-README.md,documentation,1251,1c2417d61223d93a3f897c488f9e4116a98b246385a14ea49083e77bebadcf61,"Public release documentation, license, citation or reuse metadata."
+README.md,documentation,4288,8ee9196deaa284947d36ebc46542ba88495286aa5694a37ac1daa5c744dbbb97,"Public release documentation, license, citation or reuse metadata."
 RUNBOOK.md,documentation,3071,87ad366d40ff3f0a496f4eca63dd64f32a18c9d31494218b20f061838f65b6b4,"Public release documentation, license, citation or reuse metadata."
 analysis/analyze_country_transfer_design.py,core code,26763,d476ac1fdea5590bf0259c6c1c69f6db94a4ada842d44555272bbcac8851b78e,"Core processing, modelling, validation or sensitivity-analysis source code."
 analysis/build_endpoint_complete_active_learning_tables.py,core code,15084,e8dfdb80d0d90b74a562811e0a33ba00fcafab29bc03a9003d3b70c491b3bac7,"Core processing, modelling, validation or sensitivity-analysis source code."
